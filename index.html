@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competency Analysis | Biozenises Mediventures Pvt Ltd</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="screen intro-screen active" id="introScreen" aria-labelledby="introTitle">
+        <div class="brand-block">
+          <p class="eyebrow">Biozenises Mediventures Pvt Ltd</p>
+          <h1 id="introTitle">Competency Analysis</h1>
+          <p class="intro-copy">Enter your name to begin the paired-choice assessment.</p>
+        </div>
+
+        <form class="name-card" id="nameForm">
+          <label for="participantName">Name</label>
+          <div class="name-row">
+            <input
+              id="participantName"
+              name="participantName"
+              type="text"
+              autocomplete="name"
+              placeholder="Enter your name"
+              required
+            />
+            <button type="submit">Start</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="screen quiz-screen" id="quizScreen" aria-labelledby="quizTitle">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Competency Analysis</p>
+            <h2 id="quizTitle">Choose the statement that fits you better</h2>
+          </div>
+          <div class="participant-pill" id="participantPill"></div>
+        </header>
+
+        <div class="progress-wrap" aria-label="Assessment progress">
+          <div class="progress-info">
+            <span id="progressText">Pair 1 of 40</span>
+            <span id="answeredText">0 answered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="pair-label" id="pairLabel">Question 1 or Question 2</div>
+          <div class="choices" id="choices"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="ghost" type="button" id="prevBtn">Back</button>
+          <button type="button" id="nextBtn" disabled>Next</button>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen" aria-labelledby="resultTitle">
+        <header class="topbar result-topbar">
+          <div>
+            <p class="eyebrow">Biozenises Mediventures Pvt Ltd</p>
+            <h2 id="resultTitle">Competency Analysis Result</h2>
+          </div>
+          <div class="header-actions">
+            <button class="ghost" type="button" id="restartBtn">Restart</button>
+          </div>
+        </header>
+
+        <section class="result-hero">
+          <div>
+            <p class="result-name" id="resultName"></p>
+            <h3 id="dominantStyle"></h3>
+            <p id="dominantDescription"></p>
+          </div>
+          <div class="score-total">
+            <span id="totalScore">40</span>
+            <small>Total selected answers</small>
+          </div>
+        </section>
+
+        <section class="score-grid" id="scoreGrid"></section>
+
+        <section class="analysis-panel">
+          <h3>How to read the analysis</h3>
+          <p>
+            Each selected answer gives one point to its communication style. The highest
+            score shows your most natural style. Close scores mean you may comfortably
+            switch between those styles.
+          </p>
+          <div class="legend-grid">
+            <article>
+              <strong>Action (A)</strong>
+              <span>What: Results, objectives, achieving, doing.</span>
+            </article>
+            <article>
+              <strong>Process (PR)</strong>
+              <span>How: Strategies, organization, facts.</span>
+            </article>
+            <article>
+              <strong>People (PE)</strong>
+              <span>Who: Communication, relationships, teamwork.</span>
+            </article>
+            <article>
+              <strong>Idea (I)</strong>
+              <span>Why: Concepts, theories, innovation.</span>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen admin-login-screen" id="adminLoginScreen" aria-labelledby="adminLoginTitle">
+        <div class="brand-block">
+          <p class="eyebrow">Biozenises Mediventures Pvt Ltd</p>
+          <h1 id="adminLoginTitle">Admin Login</h1>
+          <p class="intro-copy">Enter your admin credentials to view assessment records.</p>
+        </div>
+
+        <form class="name-card admin-login-card" id="adminLoginForm">
+          <label for="adminUser">Admin ID</label>
+          <input id="adminUser" name="adminUser" type="text" autocomplete="username" required />
+
+          <label for="adminPass">Password</label>
+          <input
+            id="adminPass"
+            name="adminPass"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+
+          <p class="login-error" id="loginError" role="alert"></p>
+
+          <div class="login-actions">
+            <button class="ghost" type="button" id="loginHomeBtn">Home</button>
+            <button type="submit">Login</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="screen admin-screen" id="adminScreen" aria-labelledby="adminTitle">
+        <header class="topbar result-topbar">
+          <div>
+            <p class="eyebrow">Biozenises Mediventures Pvt Ltd</p>
+            <h2 id="adminTitle">Admin Panel</h2>
+          </div>
+          <div class="header-actions">
+            <button class="ghost" type="button" id="backToHomeBtn">Home</button>
+            <button class="ghost" type="button" id="logoutBtn">Logout</button>
+            <button type="button" id="exportBtn">Export to Excel</button>
+          </div>
+        </header>
+
+        <section class="admin-summary" id="adminSummary"></section>
+
+        <section class="admin-table-panel">
+          <div class="admin-table-head">
+            <div>
+              <h3>Completed Assessments</h3>
+              <p id="adminDataSource">Results are saved on this browser and device.</p>
+            </div>
+            <button class="ghost danger" type="button" id="clearDataBtn">Clear Data</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Date & Time</th>
+                  <th>Dominant Style</th>
+                  <th>Action</th>
+                  <th>Process</th>
+                  <th>People</th>
+                  <th>Idea</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="emptyState">No completed assessments yet.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
